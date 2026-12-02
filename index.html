@@ -127,7 +127,7 @@ const sei = b => { if (I_ROTASJON) try { parent.postMessage({ nyheiter: b }, "*"
 
 // ---------- Romforma (cm, frå planteikninga 302_A201) ----------
 const W = 933, H = 1232, H2 = 1563;
-const VINDAUGE = [[405,517],[540,652],[700,812],[836,948],[970,1082]];
+const VINDAUGE = [[402,527],[537,662],[697,822],[832,957],[967,1092]];   // 12,5M-vindauge, kontrollmålt mot A201 «som bygget»
 const KOMPASS = {nord: 0, aust: 90, "sør": 180, vest: 270};
 const MOTSETT = {nord: "sør", "sør": "nord", aust: "vest", vest: "aust"};
 const LODDRETTE = [[0, 0, 1563], [933, 0, 937], [790, 937, 1232]];
@@ -140,7 +140,7 @@ function romSvg() {
   s += `<path class="vegg" d="M117 0 H0 V45 M0 155 V${H2} H563 V${H} H580 M733 ${H} H790 V937 H${W} V0 H208"/>`;
   s += `<path class="vegg" d="M250 ${H} H430"/>`;
   for (const [a, b] of VINDAUGE) s += `<line class="vind" x1="0" y1="${a}" x2="0" y2="${b}"/>`;
-  for (const [a, b] of [[110,231],[244,364]]) s += `<line class="vind" x1="${a}" y1="${H2}" x2="${b}" y2="${H2}"/>`;
+  for (const [a, b] of [[111,236],[246,371]]) s += `<line class="vind" x1="${a}" y1="${H2}" x2="${b}" y2="${H2}"/>`;
   s += `<path class="dorbue" d="M208 0 V91 A91 91 0 0 1 117 0"/>`;
   s += `<path class="dorbue" d="M430 ${H} V${H - 93} A93 93 0 0 1 523 ${H}"/>`;
   return s;
